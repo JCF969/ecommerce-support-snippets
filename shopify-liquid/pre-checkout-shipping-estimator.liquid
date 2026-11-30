@@ -1,0 +1,15 @@
+﻿{% comment %}
+  Pre-Checkout Free Shipping Progress Estimator
+  Usage: {% render 'pre-checkout-shipping-estimator', threshold_cents: 15000 %}
+{% endcomment %}
+{% assign threshold = threshold_cents | default: 15000 %}
+{% assign current_total = cart.total_price %}
+{% assign remaining = threshold | minus: current_total %}
+
+<div class="jcf-shipping-notice" data-cart-total="{{ current_total }}">
+  {% if remaining > 0 %}
+    <p>Add <strong>{{ remaining | money }}</strong> more to unlock <strong>Free Standard Shipping</strong> before checkout.</p>
+  {% else %}
+    <p>Your order qualifies for <strong>Free Standard Shipping</strong>.</p>
+  {% endif %}
+</div>
